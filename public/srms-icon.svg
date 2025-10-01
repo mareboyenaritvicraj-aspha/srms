@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="#003366"/>
+  <circle cx="32" cy="32" r="28" fill="url(#grad)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+  
+  <!-- Map pin icon -->
+  <path d="M32 14C24.8 14 19 19.8 19 27c0 9.75 13 23 13 23s13-13.25 13-23c0-7.2-5.8-13-13-13z" fill="white" opacity="0.95"/>
+  <circle cx="32" cy="27" r="5" fill="#003366"/>
+  
+  <!-- India flag accent at bottom -->
+  <rect x="20" y="54" width="8" height="3" rx="1.5" fill="#FF9933"/>
+  <rect x="28" y="54" width="8" height="3" rx="1.5" fill="white"/>
+  <rect x="36" y="54" width="8" height="3" rx="1.5" fill="#138808"/>
+  
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="64" y2="64">
+      <stop offset="0%" stop-color="#003366"/>
+      <stop offset="100%" stop-color="#004d99"/>
+    </linearGradient>
+  </defs>
+</svg>

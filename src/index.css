@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  /* Navy Blue Palette (Primary) */
+  --color-brand-50: #f0f4f8;
+  --color-brand-100: #d9e2ec;
+  --color-brand-200: #bcccdc;
+  --color-brand-300: #9fb3c8;
+  --color-brand-400: #829ab1;
+  --color-brand-500: #486581;
+  --color-brand-600: #334e68;
+  --color-brand-700: #243b53;
+  --color-brand-800: #102a43;
+  --color-brand-900: #0a1c2e;
+  /* Deep Navy */
+
+  /* Saffron Palette (Accent) */
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  /* Standard Saffron-ish */
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+
+  --color-alert-500: #ef4444;
+  --color-alert-600: #dc2626;
+
+  --color-social-500: #3b82f6;
+  --color-social-600: #2563eb;
+
+  --animate-fade-in-up: fadeInUp 0.5s ease-out forwards;
+  --animate-fade-in: fadeIn 0.3s ease-out forwards;
+}
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+  }
+
+  body {
+    /* Using slate-50 as base for a cleaner cold look */
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300;
+  }
+
+  .dark body,
+  html.dark body {
+    @apply bg-slate-900 text-slate-100;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer components {
+
+  /* Glassmorphism Utility */
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+
+  .dark .glass-panel {
+    @apply bg-slate-800/80 border-slate-700/20;
+  }
+
+  /* Premium Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-brand-900 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-900/20 hover:bg-brand-800 hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none transition-all duration-300;
+  }
+
+  .dark .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-brand-900 shadow-md border border-gray-100 hover:bg-gray-50 hover:text-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all duration-300;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-slate-800 text-slate-100 border-slate-700 hover:bg-slate-700 hover:text-white;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-500/20 hover:bg-accent-600 hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-lg shadow-gray-200/50 border border-gray-100 overflow-hidden transition-shadow duration-300 hover:shadow-xl;
+  }
+
+  .dark .card {
+    @apply bg-slate-800 shadow-slate-900/50 border-slate-700;
+  }
+}
+
+/* Dark mode overrides for common elements */
+.dark {
+
+  /* Backgrounds */
+  .bg-white {
+    @apply bg-slate-800;
+  }
+
+  .bg-gray-50 {
+    @apply bg-slate-900;
+  }
+
+  .bg-gray-100 {
+    @apply bg-slate-800;
+  }
+
+  /* Text colors */
+  .text-gray-900 {
+    @apply text-slate-100;
+  }
+
+  .text-gray-800 {
+    @apply text-slate-200;
+  }
+
+  .text-gray-700 {
+    @apply text-slate-300;
+  }
+
+  .text-gray-600 {
+    @apply text-slate-400;
+  }
+
+  .text-gray-500 {
+    @apply text-slate-400;
+  }
+
+  /* Borders */
+  .border-gray-100 {
+    @apply border-slate-700;
+  }
+
+  .border-gray-200 {
+    @apply border-slate-600;
+  }
+
+  .border-gray-300 {
+    @apply border-slate-600;
+  }
+
+  /* Hover states */
+  .hover\:bg-gray-50:hover {
+    @apply bg-slate-700;
+  }
+
+  .hover\:bg-gray-100:hover {
+    @apply bg-slate-700;
+  }
+}
+
+/* Custom Premium Utilities */
+@layer utilities {
+  .india-flag-border {
+    background: linear-gradient(to right, #FF9933 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #138808 66.66%);
+    height: 4px;
+    width: 100%;
+  }
+
+  .text-shadow-premium {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .shadow-saffron {
+    box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.2), 0 4px 6px -2px rgba(249, 115, 22, 0.1);
+  }
+
+  .shadow-navy {
+    box-shadow: 0 10px 15px -3px rgba(10, 28, 46, 0.3), 0 4px 6px -2px rgba(10, 28, 46, 0.2);
+  }
+
+  .animate-reveal {
+    animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}
+
+/* Advanced Input Styling */
+input,
+select,
+textarea {
+  @apply transition-all duration-200;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  @apply ring-4 ring-brand-500/10 border-brand-500 outline-none;
+}
